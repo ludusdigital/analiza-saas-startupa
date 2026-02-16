@@ -31,8 +31,10 @@ jobs:
         uses: actions/configure-pages@v4
       - name: Install dependencies
         run: npm ci
-      - name: Build with VitePress
-        run: npm run docs:build
+      - name: Build with VitePress + Encrypt
+        run: npm run docs:build:encrypted
+        env:
+          STATICRYPT_PASSWORD: ${{ secrets.SITE_PASSWORD }}
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:

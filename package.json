@@ -5,9 +5,11 @@
   "scripts": {
     "docs:dev": "vitepress dev docs",
     "docs:build": "vitepress build docs",
+    "docs:build:encrypted": "vitepress build docs && staticrypt 'docs/.vitepress/dist' -r -d 'docs/.vitepress/encrypted' --short --remember 30 --template-title 'Analiza SaaS Startupa' --template-instructions 'Unesite lozinku za pristup sadržaju.' --template-button 'Pristupi' --template-placeholder 'Lozinka' --template-remember 'Zapamti me' --template-error 'Pogrešna lozinka!' && rm -rf 'docs/.vitepress/dist' && mv 'docs/.vitepress/encrypted/dist' 'docs/.vitepress/dist' && rm -rf 'docs/.vitepress/encrypted'",
     "docs:preview": "vitepress preview docs"
   },
   "devDependencies": {
+    "staticrypt": "^3.5.4",
     "vitepress": "^1.6.4"
   }
 }
